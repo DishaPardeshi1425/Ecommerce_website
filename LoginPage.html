@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        body {
+            background-color: #f5e6cc; /* Light beige */
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .login-form {
+            background-color: #fff8e1; /* Soft cream */
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            width: 350px;
+            border: 3px solid #d4a373;
+            text-align: left;
+        }
+        label {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 5px;
+            border: 1px solid #a38c6b;
+            border-radius: 5px;
+        }
+        input:focus {
+            border: 2px solid green;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            display: none;
+            margin-bottom: 10px;
+        }
+        .login-btn {
+            background-color: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .toggle-switch input {
+            width: 40px;
+            height: 20px;
+            appearance: none;
+            background: #ccc;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+        }
+        .toggle-switch input:checked {
+            background: green;
+        }
+        .toggle-switch input::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            top: 1px;
+            left: 2px;
+            transition: 0.3s;
+        }
+        .toggle-switch input:checked::before {
+            left: 20px;
+        }
+        .signup-link {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .signup-link a {
+            color: blue;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function validateEmail() {
+            let email = document.getElementById("email").value.trim();
+            let error = document.getElementById("emailError");
+            let emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+
+            if (email === "") {
+                error.innerText = "Email is required.";
+                error.style.display = "block";
+            } else if (!emailPattern.test(email)) {
+                error.innerText = "Enter a valid email address.";
+                error.style.display = "block";
+            } else {
+                error.style.display = "none";
+            }
+        }
+
+        function validatePassword() {
+            let password = document.getElementById("password").value;
+            let error = document.getElementById("passwordError");
+            let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&*!])[A-Za-z\d@#$%^&*!]{6,}$/;
+
+            if (password === "") {
+                error.innerText = "Password is required.";
+                error.style.display = "block";
+            } else if (!passwordPattern.test(password)) {
+                error.innerText = "Password must contain at least 1 uppercase, 1 lowercase, 1 number, and 1 special character.";
+                error.style.display = "block";
+            } else {
+                error.style.display = "none";
+            }
+            
+        }
+
+        function togglePassword() {
+            let passwordField = document.getElementById("password");
+            passwordField.type = passwordField.type === "password" ? "text" : "password";
+        }
+       
+        
+        function submitLogin(event) {
+            event.preventDefault();
+
+            validateEmail();
+            validatePassword();
+
+            let emailError = document.getElementById("emailError").style.display;
+    let passwordError = document.getElementById("passwordError").style.display;
+
+    if (emailError === "block" || passwordError === "block") {
+        return false;
+    }
+
+            
+            alert("Login Successful!");
+            window.location.href = "MP.html"; 
+        }
+    </script>
+</head>
+<body>
+    <div class="login-form">
+        <h2>Login</h2>
+        <form onsubmit="return submitLogin(event)">
+            <label for="email">Email Address:</label>
+            <input type="text" id="email" name="email" onblur="validateEmail()">
+            <div id="emailError" class="error"></div>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" onblur="validatePassword()">
+            <div id="passwordError" class="error"></div>
+
+            <div class="toggle-switch">
+                <label for="showPassword">Show Password:</label>
+                <input type="checkbox" id="showPassword" onchange="togglePassword()">
+            </div>
+
+            <input type="submit" value="Login" class="login-btn">
+        </form>
+        <div class="signup-link">
+            <p>Don't have an account? <a href="SignupPage.html">Sign up</a></p>
+        </div>
+    </div>
+</body>
+</html>

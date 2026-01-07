@@ -1,0 +1,57 @@
+/* General Styling */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f5e6cc; /* Light Beige */
+  color: #333;
+  text-align: center;
+}
+
+/* Page Container */
+.container {
+  width: 80%;
+  margin: auto;
+  padding: 20px;
+  background: white;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  margin-top: 40px;
+}
+
+/* Headings */
+h2 {
+  color: #faebd7; /* Soft Cream */
+  background-color: #8b6f47; /* Warm Brown for contrast */
+  padding: 10px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+/* Text */
+.viha {
+  font-size: 18px;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* Home Button */
+.home-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #8b6f47; /* Warm Brown */
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+  transition: 0.3s ease-in-out;
+  box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.home-btn:hover {
+  background: #6f4c2a;
+  transform: scale(1.05);
+}

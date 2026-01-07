@@ -1,0 +1,210 @@
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+}
+h2 {
+    text-align: center;
+    color: #333;
+}
+
+/* Header */
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+background-color: #0056b3;  /* Darkened the background color */
+padding: 20px;
+color: white;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  /* Added a soft shadow to the header */
+}
+
+header .logo h1 {
+font-size: 26px;  /* Increased font size for better visibility */
+font-weight: bold;
+}
+
+header nav ul {
+list-style: none;
+display: flex;
+}
+
+header nav ul li {
+margin-right: 20px;
+}
+
+header nav ul li a {
+color: white;
+text-decoration: none;
+font-size: 18px;
+transition: color 0.3s ease;
+}
+
+header nav ul li a:hover {
+color: #ffc107;  /* Added hover color effect */
+}
+
+header .search-bar {
+display: flex;
+}
+
+header .search-bar input {
+padding: 8px;
+font-size: 16px;
+border: none;
+border-radius: 5px 0 0 5px;
+}
+
+header .search-bar button {
+padding: 8px 12px;
+border: none;
+background-color: #ffc107;  /* Yellow background */
+color: white;
+cursor: pointer;
+border-radius: 0 5px 5px 0;
+transition: background-color 0.3s ease;
+}
+
+header .search-bar button:hover {
+background-color: #e0a800; /* Hover effect */
+}
+
+/* Slider */
+.slider {
+    position: relative;
+    max-width: 100%;
+    height: 400px;
+    overflow: hidden;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+.slide {
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.slide img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+}
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+.prev, .next {
+    cursor: pointer;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    padding: 10px;
+    border-radius: 50%;
+    margin: 0 10px;
+}
+
+
+
+/* Featured Products */
+.featured-products {
+    padding: 30px;
+    background: #fff;
+}
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.product {
+    text-align: center;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 200px;
+    transition: transform 0.3s ease-in-out;
+}
+.product:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+.product img {
+ width: 100%;  /* Makes sure images take full width of the container */
+  height: 180px; /* Keeps height fixed for uniformity */
+  object-fit: contain; /* Ensures the whole image is visible without cropping */
+  border-radius: 5px;
+  background: #fff; /* Optional: Adds a white background */
+padding: 5px; /* Gives slight spacing inside the container */
+}
+.product h3 {
+    color: #333;
+    font-size: 16px;
+    margin: 10px 0;
+}
+.buy-now-btn, .product a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+.buy-now-btn:hover, .product a:hover {
+    background: #0056b3;
+}
+.sold-out {
+    color: red;
+    font-weight: bold;
+}
+
+/* Categories */
+.categories {
+    padding: 30px;
+    background: #f0f0f0;
+}
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+.category {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+.category a {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f1e4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #5d3a00;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .hidden {
+            display: none;
+        }
+        button {
+            width: 100%;
+            background-color: #5d3a00;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #442b00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Payment Form</h2>
+        <form id="paymentForm">
+            <label for="address">Address:</label>
+            <input type="text" id="address" required>
+            
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" pattern="[0-9]{10}" placeholder="1234567890" required>
+            
+            <label for="altPhone">Alternate Phone Number:</label>
+            <input type="tel" id="altPhone" pattern="[0-9]{10}" placeholder="1234567890" required>
+            
+            <label for="paymentMethod">Payment Method:</label>
+            <select id="paymentMethod" onchange="togglePaymentFields()" required>
+                <option value="">Select Payment Method</option>
+                <option value="card">Credit/Debit Card</option>
+                <option value="upi">UPI</option>
+                <option value="netbanking">Net Banking</option>
+            </select>
+            
+            <div id="cardDetails" class="hidden">
+                <label for="cardNumber">Card Number:</label>
+                <input type="text" id="cardNumber" pattern="[0-9]{16}" placeholder="1234 5678 9012 3456">
+                
+                <label for="expiryDate">Expiry Date:</label>
+                <input type="month" id="expiryDate">
+                
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" pattern="[0-9]{3}" placeholder="123">
+            </div>
+            
+            <div id="upiDetails" class="hidden">
+                <label for="upiId">UPI ID:</label>
+                <input type="text" id="upiId" placeholder="example@upi">
+            </div>
+            
+            <button type="submit">Pay Now</button>
+        </form>
+    </div>
+
+    <script>
+        function togglePaymentFields() {
+            let paymentMethod = document.getElementById("paymentMethod").value;
+            document.getElementById("cardDetails").classList.add("hidden");
+            document.getElementById("upiDetails").classList.add("hidden");
+            
+            if (paymentMethod === "card") {
+                document.getElementById("cardDetails").classList.remove("hidden");
+            } else if (paymentMethod === "upi") {
+                document.getElementById("upiDetails").classList.remove("hidden");
+            }
+        }
+
+        document.getElementById("paymentForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            // Address validation (at least 5 characters, allows letters, numbers, spaces, commas, dots, and hyphens)
+            let address = document.getElementById("address").value.trim();
+            let addressPattern = /^[A-Za-z0-9\s,.-]{5,}$/;
+            if (!addressPattern.test(address)) {
+                alert("Please enter a valid address (at least 5 characters).");
+                isValid = false;
+            }
+
+            // Phone validation (10-digit numbers only)
+            if (!document.getElementById("phone").checkValidity()) {
+                alert("Please enter a valid 10-digit phone number.");
+                isValid = false;
+            }
+
+            if (!document.getElementById("altPhone").checkValidity()) {
+                alert("Please enter a valid alternate 10-digit phone number.");
+                isValid = false;
+            }
+
+            let paymentMethod = document.getElementById("paymentMethod").value;
+
+            if (paymentMethod === "card") {
+                if (!document.getElementById("cardNumber").checkValidity() ||
+                    !document.getElementById("cvv").checkValidity() ||
+                    document.getElementById("expiryDate").value === "") {
+                    alert("Please enter valid card details.");
+                    isValid = false;
+                }
+            } else if (paymentMethod === "upi") {
+                if (document.getElementById("upiId").value.trim() === "") {
+                    alert("Please enter your UPI ID.");
+                    isValid = false;
+                }
+            }
+
+            if (isValid) {
+                alert("Payment Successful!");
+                window.location.href = "confirm.html"; // Redirect after successful payment
+            }
+        });
+    </script>
+</body>
+</html>
